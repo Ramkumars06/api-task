@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Product Card</title>
+
+ <style>
+ body{
+  font-family: sans-serif;
+  background:hsl(219, 71%, 87%);
+  margin:0%;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+
+.content{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.maincard{
+  width:280px;
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #6e789b;
+  transition:0.3s ease;
+}
+.maincard:hover{
+transform: scale(1.03)
+}
+.maincontainer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:50px;
+  max-width:1200px;
+  justify-content:center;
+}
+
+.image{
+  display:flex;
+  justify-content:center;
+}
+
+.image img{
+  width:220px;
+  height:220px;
+  object-fit:contain;
+  background:rgb(255, 255, 255);
+  border-radius:10px;
+}
+
+.off{
+  color:#33a35c;
+  font-size:14px;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:8px;
+}
+
+.name{
+  font-size:15px;
+  font-weight:600;
+  min-height:40px;
+  color:#202979;
+}
+
+
+
+.price-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:700;
+  color:#111;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+}
+
+.btn{
+  flex:1;
+  padding:10px;
+  border:none;
+  cursor:pointer;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.btn-buy{
+  background:#2874f0;
+  color:white;
+}
+
+.rating{
+  background:#efecff;
+  color:#5005ff;
+  padding:4px 8px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  width:max-content;
+}
+
+.btn-cart{
+  background:rgb(229, 234, 247);
+  border:1px solid #b5ddff;
+}
+</style>
+  
+</head>
+<body>
+
+  <div class="maincontainer" ></div>
+
+  <script>
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://dummyjson.com/products");
+
+    xhr.onload = () => {
+      if (xhr.status === 200) {   
+
+        let obj = JSON.parse(xhr.response);
+        const maincontainer = document.querySelector(".maincontainer");
+
+        obj.products.forEach(item => {
+
+          let card = document.createElement("div");
+          card.className = "maincard";
+
+          card.innerHTML = `
+            <div class="image">
+              <img src="${item.thumbnail}" alt="">
+            </div>
+
+            <div class="content">
+              <h3 class="name">${item.title}</h3>
+
+              <div class="rating">${item.rating} ★</div>
+
+              <div class="price-row">
+                <div class="price">₹${item.price}</div>
+                <div class="off">${item.discountPercentage}% OFF</div>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-buy">Buy Now</button>
+                <button class="btn btn-cart">Add to Cart</button>
+              </div>
+            </div>
+          `;
+
+          maincontainer.appendChild(card);
+        });
+
+      } else {
+        console.log("Error:", xhr.status);
+      }
+    };
+
+    xhr.onerror = () => {
+      console.error("URL failed");
+    };
+
+    xhr.send();
+  </script>
+
+</body>
+</html>
